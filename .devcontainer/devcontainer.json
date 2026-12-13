@@ -1,0 +1,18 @@
+{
+  "name": "OpenHands Agent Canvas",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "24"
+    }
+  },
+  "postCreateCommand": "curl -LsSf https://astral.sh/uv/install.sh | sh && npm install -g @openhands/agent-canvas",
+  "postStartCommand": "nohup bash -c 'export PATH=\"$HOME/.local/bin:$PATH\" LLM_API_VERSION=\"2025-04-01-preview\"; agent-canvas --port 8000' > /tmp/openhands.log 2>&1 &",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "OpenHands Agent Canvas",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}
